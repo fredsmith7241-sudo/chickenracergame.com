@@ -37,6 +37,14 @@ h1 span{display:block;color:var(--corn)}
 .go,.soon{display:inline-block;font:italic 900 1.25rem/1 var(--loud);padding:1rem 1.6rem;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 .go{background:var(--corn);color:var(--night);text-decoration:none}.go:hover{background:var(--ink)}
 .soon{background:var(--deck);color:var(--cyan)}
+.cta{display:grid;gap:.9rem;justify-items:start}
+.kick{font:italic 900 1rem/1 var(--loud);letter-spacing:.06em;text-transform:uppercase;color:var(--night);background:var(--cyan);padding:.45rem .8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.go.big{font-size:clamp(1.4rem,3.2vw,1.9rem);padding:1.15rem 2rem;box-shadow:0 0 0 0 var(--corn);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{filter:drop-shadow(0 0 0 #ffcf38aa)}50%{filter:drop-shadow(0 0 18px #ffcf38cc)}100%{filter:drop-shadow(0 0 0 #ffcf3800)}}
+.perks{display:grid;gap:.3rem;font-weight:700;text-shadow:0 1px 10px var(--night)}.perks li::before{content:"\2714\FE0E  ";color:var(--corn)}
+.go.float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;box-shadow:0 8px 24px #000a;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.go.float.on{opacity:1;pointer-events:auto;transform:none}
 .film{padding-top:1rem}
 .film video{width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--cyan)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(1.2rem,3vw,2.5rem);align-items:start;margin-top:2rem}
@@ -62,7 +70,7 @@ h1 span{display:block;color:var(--corn)}
 .social{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}.social a{color:var(--cyan);font-weight:700;font-size:1.25rem;text-underline-offset:.25em}
 footer{border-top:2px solid var(--line);padding-block:1.6rem 2.4rem;color:var(--soft);font-size:1rem}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.bird{order:-1}.ways li,.ways li:nth-child(-n+2){grid-column:1/-1}.hero .wrap{min-height:36rem}}
-@media(prefers-reduced-motion:reduce){.hero>video{display:none}}
+@media(prefers-reduced-motion:reduce){.hero>video{display:none}.go.big{animation:none}}
 </style>
 </head>
 <body>
@@ -73,7 +81,7 @@ footer{border-top:2px solid var(--line);padding-block:1.6rem 2.4rem;color:var(--
 <img class="logo" src="logo.webp" alt="Chicken Racer" width="1200" height="750">
 <div><h1>Why did the chicken cross the road? <span>To win.</span></h1>
 <p class="lead">A racing game where you ride a chicken. Or an emu. Or a roast chicken.</p></div>
-<span class="soon">Coming to Steam</span>
+<div class="cta"><p class="kick">Early flock now open</p><div class="btns"><a class="go big" href="https://efe4032b.sibforms.com/serve/MUIFAG81_e8xuZng1DqO0P5bdjnyRnM8KTHJvR7JqYgjE0UC-2XBIg_YyJQGgeqPgieFum9GhPNSNXUafWbJW-VcsfaPqIIUe0qZBBFiolZCxtWKV2DECAH3ICfpVOtMO33qRs_5h2w4L9tY_nVCPyEhYZPx0zbwaiFrP4NK8KUvsaPBc96eewPePF76gq-66M3lwng_LkzaGhKGGg==">Join the early flock</a><span class="soon">Coming to Steam</span></div><ul class="perks"><li>Play the demo before anyone else</li><li>Help shape the game: vote on new riders and tracks</li><li>Free. One email a month, at most.</li></ul></div>
 </div>
 </header>
 <main>
@@ -128,9 +136,10 @@ footer{border-top:2px solid var(--line);padding-block:1.6rem 2.4rem;color:var(--
 </ul></div></section>
 <section class="band end"><div class="wrap"><h2>Watch it hatch</h2>
 <p>Chicken Racer is still in development, so what you see here will change.</p>
-<a class="go" href="https://efe4032b.sibforms.com/serve/MUIFAG81_e8xuZng1DqO0P5bdjnyRnM8KTHJvR7JqYgjE0UC-2XBIg_YyJQGgeqPgieFum9GhPNSNXUafWbJW-VcsfaPqIIUe0qZBBFiolZCxtWKV2DECAH3ICfpVOtMO33qRs_5h2w4L9tY_nVCPyEhYZPx0zbwaiFrP4NK8KUvsaPBc96eewPePF76gq-66M3lwng_LkzaGhKGGg==">Get the demo first</a><p>Leave your email and I'll tell you when there's something to play. One email a month at most.</p>
+<a class="go" href="https://efe4032b.sibforms.com/serve/MUIFAG81_e8xuZng1DqO0P5bdjnyRnM8KTHJvR7JqYgjE0UC-2XBIg_YyJQGgeqPgieFum9GhPNSNXUafWbJW-VcsfaPqIIUe0qZBBFiolZCxtWKV2DECAH3ICfpVOtMO33qRs_5h2w4L9tY_nVCPyEhYZPx0zbwaiFrP4NK8KUvsaPBc96eewPePF76gq-66M3lwng_LkzaGhKGGg==">Join the early flock</a><p>Leave your email to play the demo first and help decide what comes next. One email a month at most.</p>
 </div></section>
 </main>
+<a class="go float" id="float" href="https://efe4032b.sibforms.com/serve/MUIFAG81_e8xuZng1DqO0P5bdjnyRnM8KTHJvR7JqYgjE0UC-2XBIg_YyJQGgeqPgieFum9GhPNSNXUafWbJW-VcsfaPqIIUe0qZBBFiolZCxtWKV2DECAH3ICfpVOtMO33qRs_5h2w4L9tY_nVCPyEhYZPx0zbwaiFrP4NK8KUvsaPBc96eewPePF76gq-66M3lwng_LkzaGhKGGg==">Join the early flock</a>
 <footer><div class="wrap">Made on the Gold Coast by Lume Creative.</div></footer>
 <script>
 const $=id=>document.getElementById(id),all=document.querySelectorAll('.faces button');
@@ -138,6 +147,7 @@ all.forEach(b=>b.addEventListener('click',()=>{
 all.forEach(o=>o.setAttribute('aria-pressed',o===b));const d=b.dataset;
 $('who').textContent=d.n;$('tag').textContent=d.t;$('ride').textContent=d.b;$('says').textContent='\u201c'+d.q+'\u201d';
 $('bird').src='riders/'+b.id.slice(2)+'.jpg';$('bird').alt=d.n+' riding '+d.b;}));
+const f=$('float'),h=document.querySelector('.hero .cta');if(f&&h)new IntersectionObserver(([x])=>f.classList.toggle('on',!x.isIntersecting&&scrollY>200)).observe(h);
 </script>
 </body>
 </html>
